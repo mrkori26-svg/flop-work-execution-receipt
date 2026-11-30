@@ -1,6 +1,6 @@
 # Portable Work / Execution Receipt
 
-> **FLOP Tools / COMPONENT** · bridges execution into portable evidence for [PROVE](https://github.com/retardio73-boop/flop-conformance-lab), with routing context from [ROUTE](https://github.com/retardio73-boop/flop-session-router).
+> **FLOP Tools / COMPONENT** · bridges execution into portable evidence for [PROVE](https://github.com/mrkori26-svg/flop-conformance-lab), with routing context from [ROUTE](https://github.com/mrkori26-svg/flop-session-router).
 >
 > `execute -> Execution Receipt -> EvidenceBundle -> verify`
 
@@ -27,3 +27,10 @@ Coverage is explicit: `COMPLETE`, `PARTIAL`, `TRUNCATED`, `RETENTION_GAP`, or `U
 Initial dependency-free adapters map Router decisions, TCLK transcript bytes, Technocore exports and neutral Evidence Core records. They preserve provenance and do not silently promote verification.
 
 NPM publication is pending ownership of the `@flop-tools` scope. No registry publication is implied.
+
+## Independent verification on another machine
+Version 0.1.1 adds an offline receipt rechecker with exact artifact bytes and optional
+externally pinned Ed25519 public-key verification. See
+[the independent recheck guide](docs/INDEPENDENT_RECHECK.md).
+The package is self-contained at runtime; Node built-ins only. No network or private key
+is needed. Supplier verification flags never upgrade execution or settlement to proven.

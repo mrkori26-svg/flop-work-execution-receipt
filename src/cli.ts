@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync } from "node:fs";
 import {
-  canonicalJson, fromEmpiresJourney, receiptDigest, receiptId, validateReceipt,
+  canonicalJson, fromEmpiresJourney, receiptDigest, receiptId, validateReceipt, verifyRetainedReceipt,
 } from "./index.js";
 
 const args = process.argv.slice(2);
@@ -11,6 +11,7 @@ const outIndex = args.indexOf("--out");
 const out = outIndex >= 0 ? args[outIndex + 1] : undefined;
 const usage = [
   "usage:",
+  "  flop-receipt recheck <receipt.json> [--artifacts bytes.json] [--expect trusted.json] [--out report.json]",
   "  flop-receipt validate <receipt.json>",
   "  flop-receipt digest <receipt.json>",
   "  flop-receipt canonical <receipt.json>",
@@ -26,8 +27,17 @@ if (!path) {
   process.exit(2);
 }
 
-const value = JSON.parse(readFileSync(path, "utf8"));
 try {
+  const readJson=(file:string)=>{const bytes=readFileSync(file);if(bytes.length>4_000_000)throw new Error("INPUT_TOO_LARGE");return JSON.parse(bytes.toString("utf8").replace(/^\uFEFF/,""));};
+  const value = readJson(path);
+  if(command==="recheck"){
+    const option=(name:string)=>{const i=args.indexOf(name);return i<0?undefined:args[i+1];};
+    const artifacts=option("--artifacts"),expected=option("--expect");
+    const report=verifyRetainedReceipt(value,artifacts?readJson(artifacts):[],expected?readJson(expected):{});
+    const text=JSON.stringify(report,null,2)+"\n";
+    if(out)writeFileSync(out,text);else process.stdout.write(text);
+    process.exitCode=report.result==="FAIL"?1:2;
+  } else
   if (command === "validate") {
     process.stdout.write(JSON.stringify({valid:true,receipt_id:validateReceipt(value).receipt_id}) + "\n");
   } else if (command === "digest") {
