@@ -1,6 +1,6 @@
 # Portable Work / Execution Receipt
 
-> **FLOP Tools / COMPONENT** · bridges execution into portable evidence for [PROVE](https://github.com/retardio73-boop/flop-conformance-lab), with routing context from [ROUTE](https://github.com/retardio73-boop/flop-session-router).
+> **FLOP Tools / COMPONENT** · bridges execution into portable evidence for [PROVE](https://github.com/mrkori26-svg/flop-conformance-lab), with routing context from [ROUTE](https://github.com/mrkori26-svg/flop-session-router).
 >
 > `execute -> Execution Receipt -> EvidenceBundle -> verify`
 
