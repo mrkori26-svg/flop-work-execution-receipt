@@ -1,0 +1,6 @@
+# Portable Work Execution Receipt
+Read README.md and docs/INDEPENDENT_RECHECK.md.
+Offline CLI: flop-receipt recheck RECEIPT --artifacts BYTES --expect TRUSTED_POLICY.
+API: verifyRetainedReceipt(receipt, artifacts, expected).
+Exact bytes and optional pinned Ed25519 signature checks; execution/settlement remain UNKNOWN.
+No key custody, account, paid endpoint or network call is required.

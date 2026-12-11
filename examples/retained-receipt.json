@@ -1,0 +1,24 @@
+{
+  "receipt_version": "work-execution-receipt/0.1",
+  "work_id": "public-offline-example",
+  "participants": [
+    {
+      "identifier": "synthetic-agent",
+      "identifier_type": "agent-id"
+    }
+  ],
+  "execution_evidence": [
+    {
+      "evidence_type": "output",
+      "artifact_digest": "sha256:fdbd3982b8771108fc7dae13d55b2f2d1087e56596d6352e742f595b5a990790",
+      "verification_state": "UNVERIFIED",
+      "source_ref": "synthetic-output"
+    }
+  ],
+  "coverage": {
+    "state": "PARTIAL"
+  },
+  "observation_time": "2026-11-13T00:00:00Z",
+  "assurance_class": "SELF_ASSERTED",
+  "receipt_id": "sha256:ba1a17c53ffbcecac8f41d9de472b05c1102a4dc78bed9d062250f50f3121b6b"
+}
