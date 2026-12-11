@@ -2,3 +2,4 @@ export*from"./types.js";export*from"./canonical.js";export*from"./validate.js";e
 export*from"./community-task-receipt.js";
 export * from "./retained-verifier.js";
 export*from"./router-runtime.js";export*from"./empires.js";
+export * from "./testnet-history.js";
